@@ -1,3 +1,4 @@
+import { userPagesRouter } from './routes/userPages';
 import express from 'express';
 import { usersRouter } from './routes/users';
 import { authRouter } from './routes/auth';
@@ -7,6 +8,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
+app.use('/users/pages', userPagesRouter);
 app.use('/users', usersRouter);
 app.use('/auth', authRouter);
 
